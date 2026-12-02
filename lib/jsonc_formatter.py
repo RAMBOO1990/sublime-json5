@@ -155,9 +155,9 @@ def is_empty(tokens, idx):
         tt, tv, _ = tokens[j]
         if tt == 'C':
             continue
-        if tv in '{[':
+        if tt == 'P' and tv in '{[':
             depth += 1
-        elif tv in '}]':
+        elif tt == 'P' and tv in '}]':
             depth -= 1
             if depth == 0:
                 return True
@@ -233,7 +233,7 @@ def format_tokens(tokens, indent=4):
             continue
 
         # ----- open -----
-        if tv in '{[':
+        if tt == 'P' and tv in '{[':
             if is_empty(tokens, i):
                 if need_nl:
                     nl()
@@ -258,7 +258,7 @@ def format_tokens(tokens, indent=4):
             continue
 
         # ----- close -----
-        if tv in ']}':
+        if tt == 'P' and tv in ']}':
             depth -= 1
             strip_trail()
             while out and out[-1] == ',':
