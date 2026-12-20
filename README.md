@@ -1,4 +1,4 @@
-[![](https://img.shields.io/badge/SublimeText-4-black)]() [![](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![](https://img.shields.io/badge/SublimeText-4-black)]() [![](https://img.shields.io/badge/License-MITNC-green)](LICENSE)
 
 [**English**](README.md) | [**中文**](README_zh-CN.md)
 
@@ -74,4 +74,4 @@ Customize in `Default.sublime-keymap`.
 
 ## License
 
-MIT
+MITNC
