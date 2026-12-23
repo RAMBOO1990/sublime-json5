@@ -2,18 +2,9 @@ import sublime
 import sublime_plugin
 import subprocess
 
+from .lib.codegen import settings_to_options, json5_dump_code, minify_code
+
 SETTINGS_FILE = "Json5Formatter.sublime-settings"
-
-_JSON5_CODE = (
-    "import json, sys, json5; "
-    "print(json5.dumps(json5.loads(sys.stdin.read()), indent={indent}))"
-)
-
-_MINIFY_CODE = (
-    "import json, sys, json5; "
-    "json.dump(json5.loads(sys.stdin.read()), sys.stdout, "
-    "indent=None, separators=(',', ':'))"
-)
 
 _PYTHON_CMD = None
 
@@ -87,7 +78,7 @@ class Json5FormatCommand(sublime_plugin.TextCommand):
     def run(self, edit):
         view = self.view
         s = sublime.load_settings(SETTINGS_FILE)
-        indent = s.get("indent", 4)
+        opts = settings_to_options(s)
 
         from .lib.jsonc_formatter import format_json5
 
@@ -100,7 +91,7 @@ class Json5FormatCommand(sublime_plugin.TextCommand):
             if not raw:
                 continue
             try:
-                result = format_json5(raw, indent)
+                result = format_json5(raw, opts["indent"], opts["ensure_ascii"])
             except Exception as e:
                 sublime.error_message("JSON5 Format: {0}".format(e))
                 return
@@ -112,8 +103,8 @@ class Json5FormatAsJson5Command(sublime_plugin.TextCommand):
     def run(self, edit):
         view = self.view
         s = sublime.load_settings(SETTINGS_FILE)
-        indent = s.get("indent", 4)
-        code = _JSON5_CODE.format(indent=indent)
+        opts = settings_to_options(s)
+        code = json5_dump_code(opts["indent"], opts["ensure_ascii"], opts["sort_keys"])
 
         regions = [r for r in view.sel() if not r.empty()]
         if not regions:
@@ -135,6 +126,9 @@ class Json5FormatAsJson5Command(sublime_plugin.TextCommand):
 class Json5MinifyCommand(sublime_plugin.TextCommand):
     def run(self, edit):
         view = self.view
+        s = sublime.load_settings(SETTINGS_FILE)
+        opts = settings_to_options(s)
+        code = minify_code(opts["ensure_ascii"], opts["sort_keys"])
 
         regions = [r for r in view.sel() if not r.empty()]
         if not regions:
@@ -145,7 +139,7 @@ class Json5MinifyCommand(sublime_plugin.TextCommand):
             if not raw:
                 continue
             try:
-                result = _run(["-c", _MINIFY_CODE], raw)
+                result = _run(["-c", code], raw)
             except Exception as e:
                 sublime.error_message("JSON5 Minify: {0}".format(e))
                 return

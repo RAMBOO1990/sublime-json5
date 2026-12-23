@@ -183,7 +183,7 @@ def find_close(tokens, idx):
     return j
 
 
-def format_tokens(tokens, indent=4):
+def format_tokens(tokens, indent=4, ensure_ascii=True):
     out = []
     depth = 0
     fresh = True
@@ -297,9 +297,9 @@ def format_tokens(tokens, indent=4):
         indent_line()
 
         if tt == 'S':
-            out.append(json.dumps(tv))
+            out.append(json.dumps(tv, ensure_ascii=ensure_ascii))
         elif tt == 'I':
-            out.append(json.dumps(tv))
+            out.append(json.dumps(tv, ensure_ascii=ensure_ascii))
         elif tt == 'N':
             out.append(tv)
         elif tt == 'K':
@@ -311,17 +311,19 @@ def format_tokens(tokens, indent=4):
     return ''.join(out)
 
 
-def format_json5(text, indent=4):
+def format_json5(text, indent=4, ensure_ascii=True):
     tokens = tokenize(text)
-    return format_tokens(tokens, indent)
+    return format_tokens(tokens, indent, ensure_ascii)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--indent', type=int, default=4)
+    parser.add_argument('--ensure-ascii', dest='ensure_ascii', action='store_true', default=True)
+    parser.add_argument('--no-ensure-ascii', dest='ensure_ascii', action='store_false')
     args = parser.parse_args()
     text = sys.stdin.read()
-    result = format_json5(text, args.indent)
+    result = format_json5(text, args.indent, args.ensure_ascii)
     sys.stdout.write(result + '\n')
 
 
