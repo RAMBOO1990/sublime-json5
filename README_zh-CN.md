@@ -70,7 +70,7 @@ git clone git@github.com:RAMBOO1990/sublime-json5.git "Json5Formatter"
 }
 ```
 
-> `sort_keys` 和 `ensure_ascii` 仅在 Format as JSON5 和 Minify 命令中生效。Format as JSON 使用内建格式化器，暂不支持这两个选项。
+> `ensure_ascii` 对所有命令生效。`sort_keys` 仅在 Format as JSON5 和 Minify 命令中生效；Format as JSON 使用内建格式化器，会保持 key 原有顺序。
 
 ## 许可
 

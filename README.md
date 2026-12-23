@@ -70,7 +70,7 @@ Customize in `Default.sublime-keymap`.
 }
 ```
 
-> `sort_keys` and `ensure_ascii` only apply to the Format as JSON5 and Minify commands. Format as JSON uses the built-in formatter and does not currently support these options.
+> `ensure_ascii` applies to all commands. `sort_keys` applies to the Format as JSON5 and Minify commands; Format as JSON uses the built-in formatter and preserves key order.
 
 ## License
 
